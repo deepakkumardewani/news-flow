@@ -24,7 +24,7 @@ export async function fetchFromNewsAPI(
     
     const data = await res.json();
     return NextResponse.json(data, { status: res.status });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { status: 'error', message: 'Failed to fetch from NewsAPI' },
       { status: 500 }

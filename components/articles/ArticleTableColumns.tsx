@@ -3,7 +3,7 @@
 import { ColumnDef } from "@tanstack/react-table"
 import { Article } from "@/types/article"
 import { ArrowUpDown, ExternalLink } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { formatDate, slugify } from "@/lib/utils"
 import Link from "next/link"
 import { CategoryBadge } from "../common/CategoryBadge"
@@ -119,12 +119,10 @@ export const columns: ColumnDef<Article>[] = [
       return (
         <div className="flex items-center justify-end gap-1">
           <BookmarkButton article={article} iconOnly={true} className="h-8 w-8" />
-          <Button variant="ghost" size="icon" asChild className="h-8 w-8 text-muted-foreground hover:text-foreground">
-            <Link href={articleUrl}>
-              <ExternalLink className="h-4 w-4" />
-              <span className="sr-only">Read</span>
-            </Link>
-          </Button>
+          <Link href={articleUrl} className={buttonVariants({ variant: "ghost", size: "icon", className: "h-8 w-8 text-muted-foreground hover:text-foreground" })}>
+            <ExternalLink className="h-4 w-4" />
+            <span className="sr-only">Read</span>
+          </Link>
         </div>
       );
     },

@@ -4,6 +4,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ArticleCard } from '@/components/articles/ArticleCard';
 import { useBookmarksStore } from '@/store/bookmarksStore';
+import { buttonVariants } from '@/components/ui/button';
 import { Button } from '@/components/ui/button';
 import { Trash2, BookmarkX } from 'lucide-react';
 import Link from 'next/link';
@@ -41,9 +42,9 @@ export default function BookmarksPage() {
             <p className="text-muted-foreground max-w-md mx-auto mb-8">
               Articles you save while browsing will appear here so you can read them whenever you have time.
             </p>
-            <Button asChild size="lg">
-              <Link href="/news">Discover Top News</Link>
-            </Button>
+            <Link href="/news" className={buttonVariants({ size: "lg" })}>
+              Discover Top News
+            </Link>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

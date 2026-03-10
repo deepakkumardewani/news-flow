@@ -11,7 +11,7 @@ import { Search, ExternalLink } from 'lucide-react';
 import { ErrorState } from '@/components/common/ErrorState';
 import { EmptyState } from '@/components/common/EmptyState';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import Link from 'next/link';
 
 export default function SourcesPage() {
@@ -89,15 +89,13 @@ export default function SourcesPage() {
                   </p>
                 </CardContent>
                 <CardFooter className="pt-0 flex justify-between">
-                  <Button variant="ghost" size="sm" asChild className="text-primary hover:text-primary hover:bg-primary/10 -ml-3">
-                    <Link href={`/news?sources=${source.id}`}>View Articles</Link>
-                  </Button>
+                  <Link href={`/news?sources=${source.id}`} className={buttonVariants({ variant: "ghost", size: "sm", className: "text-primary hover:text-primary hover:bg-primary/10 -ml-3" })}>
+                    View Articles
+                  </Link>
                   {source.url && (
-                    <Button variant="ghost" size="icon" asChild className="text-muted-foreground h-8 w-8">
-                      <a href={source.url} target="_blank" rel="noopener noreferrer" title="Visit Site">
-                        <ExternalLink className="h-4 w-4" />
-                      </a>
-                    </Button>
+                    <a href={source.url} target="_blank" rel="noopener noreferrer" title="Visit Site" className={buttonVariants({ variant: "ghost", size: "icon", className: "text-muted-foreground h-8 w-8" })}>
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
                   )}
                 </CardFooter>
               </Card>

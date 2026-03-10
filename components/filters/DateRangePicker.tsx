@@ -6,7 +6,7 @@ import { Calendar as CalendarIcon } from 'lucide-react';
 import { DateRange } from 'react-day-picker';
 
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import {
   Popover,
@@ -24,16 +24,14 @@ export function DateRangePicker({ date, setDate, className }: DateRangePickerPro
   return (
     <div className={cn('grid gap-2', className)}>
       <Popover>
-        <PopoverTrigger asChild>
-          <Button
-            id="date"
-            variant={'outline'}
-            className={cn(
-              'w-full justify-start text-left font-normal',
-              !date && 'text-muted-foreground'
-            )}
-            style={{ paddingLeft: '0.75rem', paddingRight: '0.75rem' }}
-          >
+        <PopoverTrigger 
+          className={cn(
+            buttonVariants({ variant: 'outline' }),
+            'w-full justify-start text-left font-normal',
+            !date && 'text-muted-foreground'
+          )}
+          style={{ paddingLeft: '0.75rem', paddingRight: '0.75rem' }}
+        >
             <CalendarIcon className="mr-2 h-4 w-4 shrink-0" />
             <span className="truncate">
               {date?.from ? (
@@ -48,7 +46,6 @@ export function DateRangePicker({ date, setDate, className }: DateRangePickerPro
                 <span>Pick a date range</span>
               )}
             </span>
-          </Button>
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0 z-[100]" align="start">
           <Calendar

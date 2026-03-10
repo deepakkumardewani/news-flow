@@ -11,13 +11,15 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { formatTimeAgo, formatDate, readingTime } from '@/lib/utils';
 import { BookmarkButton } from '@/components/common/BookmarkButton';
 import { ShareButtons } from '@/components/common/ShareButtons';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { ArrowLeft, Clock, CalendarDays, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import { useRelatedArticles } from '@/hooks/useRelatedArticles';
 import { ArticleCard } from '@/components/articles/ArticleCard';
+import { SkeletonCard } from '@/components/common/SkeletonCard';
+import { Suspense } from 'react';
 
-export default function ArticleDetailPage() {
+function ArticleDetailContent() {
   const searchParams = useSearchParams();
   const url = searchParams.get('url');
 
@@ -159,11 +161,9 @@ export default function ArticleDetailPage() {
                   </div>
                   <div className="flex items-center gap-3 w-full md:w-auto shrink-0">
                     <BookmarkButton article={article} iconOnly={false} className="w-full md:w-auto border bg-background" />
-                    <Button asChild size="lg" className="w-full md:w-auto shadow-md">
-                      <a href={article.url} target="_blank" rel="noopener noreferrer">
-                        Read Full Article <ExternalLink className="ml-2 h-4 w-4" />
-                      </a>
-                    </Button>
+                    <a href={article.url} target="_blank" rel="noopener noreferrer" className={buttonVariants({ size: "lg", className: "w-full md:w-auto shadow-md" })}>
+                      Read Full Article <ExternalLink className="ml-2 h-4 w-4" />
+                    </a>
                   </div>
                 </div>
               </article>
@@ -210,5 +210,13 @@ export default function ArticleDetailPage() {
 
       <Footer />
     </div>
+  );
+}
+
+export default function ArticleDetailPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center p-8 text-muted-foreground">Loading article...</div>}>
+      <ArticleDetailContent />
+    </Suspense>
   );
 }

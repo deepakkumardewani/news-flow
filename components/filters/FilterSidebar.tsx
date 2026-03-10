@@ -55,7 +55,7 @@ export function FilterSidebar({ className }: { className?: string }) {
 
       <div className="space-y-3">
         <h4 className="text-sm font-medium text-foreground">Language</h4>
-        <Select value={language} onValueChange={(v) => setFilter('language', v)}>
+        <Select value={language} onValueChange={(v) => setFilter('language', v as string)}>
           <SelectTrigger className="w-full">
             <SelectValue placeholder="Select Language" />
           </SelectTrigger>

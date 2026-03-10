@@ -1,5 +1,5 @@
 import { FileQuestion } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import Link from 'next/link';
 
 interface EmptyStateProps {
@@ -26,9 +26,9 @@ export function EmptyState({
       <p className="text-muted-foreground text-sm max-w-sm mb-6">{description}</p>
       
       {actionHref && actionLabel && (
-        <Button asChild>
-          <Link href={actionHref}>{actionLabel}</Link>
-        </Button>
+        <Link href={actionHref} className={buttonVariants({})}>
+          {actionLabel}
+        </Link>
       )}
       {!actionHref && actionLabel && onAction && (
         <Button onClick={onAction}>{actionLabel}</Button>

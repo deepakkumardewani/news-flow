@@ -15,7 +15,7 @@ export function SortSelect() {
   return (
     <div className="flex items-center gap-2">
       <span className="text-sm text-muted-foreground whitespace-nowrap hidden sm:inline-block">Sort by:</span>
-      <Select value={sortBy} onValueChange={(v) => setFilter('sortBy', v as any)}>
+      <Select value={sortBy} onValueChange={(v) => setFilter('sortBy', v as "publishedAt" | "relevancy" | "popularity")}>
         <SelectTrigger className="w-[160px] h-9">
           <SelectValue placeholder="Sort by" />
         </SelectTrigger>

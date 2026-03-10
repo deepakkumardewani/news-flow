@@ -16,10 +16,10 @@ import { SortSelect } from '@/components/filters/SortSelect';
 import { ErrorState } from '@/components/common/ErrorState';
 import { EmptyState } from '@/components/common/EmptyState';
 import { SkeletonCard } from '@/components/common/SkeletonCard';
-import { useEffect } from 'react';
+import { useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 
-export default function NewsPage() {
+function NewsContent() {
   const { query, language, from, to, sortBy, sources, setFilter } = useFiltersStore();
   const { viewMode, setViewMode, setSidebarOpen } = useUIStore();
   const searchParams = useSearchParams();
@@ -127,5 +127,13 @@ export default function NewsPage() {
       
       <Footer />
     </div>
+  );
+}
+
+export default function NewsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center p-8 text-muted-foreground">Loading NewsFlow...</div>}>
+      <NewsContent />
+    </Suspense>
   );
 }
